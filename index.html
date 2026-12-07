@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From MJ to My Peter Parker ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #dceeff;
+  --light: #b8d9f5;
+  --mid: #80b5df;
+  --navy: #183653;
+  --red: #762b43;
+  --pink: #f7dce4;
+  --white: #fffaf7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--blue);
+  color: var(--navy);
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  width: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 10%, #ffffffa6, transparent 30%),
+    radial-gradient(circle at 90% 90%, #9ec8eb80, transparent 35%),
+    linear-gradient(135deg, #e5f2ff, #c5e0f8);
+  animation: appear .7s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.web {
+  position: absolute;
+  font-size: 65px;
+  opacity: .12;
+  pointer-events: none;
+}
+
+.web.one { top: 15px; left: 25px; }
+.web.two { bottom: 15px; right: 25px; }
+
+.heart {
+  position: absolute;
+  color: var(--red);
+  opacity: .2;
+  animation: float 5s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-22px) rotate(10deg); }
+}
+
+.container {
+  width: min(760px, 95%);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.small-label {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 11px;
+  color: var(--red);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 43px);
+}
+
+p {
+  line-height: 1.8;
+}
+
+.script {
+  font-family: 'Caveat', cursive;
+  color: var(--red);
+  font-size: 29px;
+}
+
+.btn {
+  background: var(--red);
+  color: white;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s;
+  margin: 10px 5px;
+  box-shadow: 0 7px 18px #762b4330;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  background: #572033;
+}
+
+.btn.blue {
+  background: var(--navy);
+}
+
+.btn.light {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid #b8d9f5;
+}
+
+.card {
+  background: #ffffffbd;
+  backdrop-filter: blur(12px);
+  border: 1px solid #ffffff;
+  border-radius: 28px;
+  padding: clamp(25px, 5vw, 48px);
+  box-shadow: 0 15px 45px #18365315;
+}
+
+/* PAGE 1: ENVELOPE */
+
+.envelope-area {
+  margin: 35px auto;
+  width: 290px;
+  height: 205px;
+  position: relative;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: #8bb9df;
+  border-radius: 5px 5px 12px 12px;
+  box-shadow: 0 15px 30px #18365330;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #b4d5f0;
+  clip-path: polygon(0 0, 50% 58%, 100% 0);
+  z-index: 3;
+  transform-origin: top;
+  transition: transform .8s;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #78a9d2;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  z-index: 2;
+}
+
+.letter-inside {
+  position: absolute;
+  background: var(--white);
+  left: 10%;
+  width: 80%;
+  height: 90%;
+  bottom: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: .8s;
+  z-index: 1;
+  border-radius: 5px;
+}
+
+.envelope.open .letter-inside {
+  transform: translateY(-105px);
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  top: 53%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: var(--red);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  box-shadow: 0 3px 10px #18365340;
+  transition: .4s;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.fromto {
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  line-height: 1.5;
+  color: var(--navy);
+}
+
+/* PAGE 2: LETTER */
+
+.letter-card {
+  background: #fffdf9;
+  text-align: left;
+  padding: 45px;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px #18365320;
+  position: relative;
+  transform: rotate(-1deg);
+}
+
+.letter-card::before {
+  content: "♥";
+  position: absolute;
+  right: 25px;
+  top: 15px;
+  color: var(--red);
+  font-size: 24px;
+}
+
+.letter-card p {
+  margin-top: 17px;
+  font-size: 15px;
+  color: #425b72;
+}
+
+.signature {
+  text-align: right;
+  font-family: 'Caveat', cursive;
+  color: var(--red);
+  font-size: 27px;
+  margin-top: 25px;
+}
+
+/* PAGE 3: CAKE */
+
+.cake {
+  font-size: 120px;
+  margin: 20px;
+  filter: drop-shadow(0 10px 8px #18365320);
+  transition: .5s;
+}
+
+.flame {
+  display: inline-block;
+  animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: scale(1) rotate(-5deg); }
+  to { transform: scale(1.15) rotate(5deg); }
+}
+
+.flame.off {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.cake-message {
+  margin-top: 15px;
+  color: var(--red);
+  font-family: 'Caveat', cursive;
+  font-size: 27px;
+}
+
+/* PAGE 4: SONG */
+
+.lyrics {
+  margin: 28px auto;
+  max-width: 520px;
+  background: #ffffffa8;
+  padding: 25px;
+  border-radius: 20px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(17px, 2.5vw, 22px);
+  line-height: 2;
+  color: var(--navy);
+}
+
+.lyrics span {
+  display: block;
+  animation: lyric .8s ease both;
+}
+
+@keyframes lyric {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PAGE 5: QUESTION */
+
+.question {
+  background: #ffffffc9;
+  padding: 35px;
+  border-radius: 25px;
+  max-width: 560px;
+  margin: auto;
+  box-shadow: 0 12px 35px #18365320;
+}
+
+.question h2 {
+  margin-bottom: 20px;
+}
+
+.question p {
+  font-size: 18px;
+  line-height: 2;
+  font-weight: 600;
+}
+
+.buttons {
+  margin-top: 25px;
+}
+
+/* PAGE 6: FINAL */
+
+.final-heart {
+  font-size: 75px;
+  animation: heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.footer {
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 30px;
+  color: #55718c;
+}
+
+@media(max-width:600px) {
+  .letter-card { padding: 25px; }
+  .envelope-area { transform: scale(.85); }
+  .question { padding: 25px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING DECORATIONS -->
+<div class="heart" style="top:15%;left:10%">♥</div>
+<div class="heart" style="top:75%;left:18%;font-size:30px">♡</div>
+<div class="heart" style="top:20%;right:12%;font-size:35px">♥</div>
+<div class="heart" style="bottom:12%;right:15%;font-size:28px">♡</div>
+
+<!-- PAGE 1: ENVELOPE -->
+<section class="page active" id="page1">
+  <div class="web one">🕸️</div>
+  <div class="web two">🕷️</div>
+
+  <div class="container">
+    <div class="small-label">A special delivery for someone special</div>
+
+    <h1>A little something<br>for my favourite human.</h1>
+
+    <p class="script" style="margin-top:15px">
+      A birthday surprise, just for you ♡
+    </p>
+
+    <div class="envelope-area" onclick="openEnvelope()">
+      <div class="envelope" id="envelope">
+        <div class="letter-inside">
+          <div class="fromto">
+            From: Your MJ<br>
+            To: My Peter Parker
+          </div>
+        </div>
+        <div class="seal">♥</div>
+      </div>
+    </div>
+
+    <p class="script">08 . 12 . 2007</p>
+    <p style="font-size:13px;margin-top:12px">
+      Tap the envelope to open your surprise
+    </p>
+    <button class="btn" onclick="openEnvelope()">Open your letter ♥</button>
+  </div>
+</section>
+
+
+<!-- PAGE 2: MAIN BIRTHDAY WISH + LETTER -->
+<section class="page" id="page2">
+  <div class="web one">🕷️</div>
+  <div class="container">
+    <div class="small-label">08 December 2007 · The day my favourite human was born</div>
+
+    <h1>Happy Birthday to the only person in the world I want beside me every day. ❤️</h1>
+
+    <p class="script" style="margin:15px 0 25px">
+      My favourite person. My forever Peter Parker.
+    </p>
+
+    <div class="letter-card">
+      <h2>Hey, my cutie! ♡</h2>
+
+      <p>
+        First of all, HAPPY BIRTHDAYYYYY to youuuu!
+        I hope you know how special you are to me.
+        If I ever had to choose my favourite person all over again,
+        I would still choose you, without even thinking twice.
+      </p>
+
+      <p>
+        You are my best friend, my biggest supporter,
+        my comfort person and also the most annoying human
+        I have ever met. Seriously, how can one person be
+        this cute and this irritating at the same time?
+      </p>
+
+      <p>
+        Thank you for being there, for listening to my nonsense,
+        for supporting me, for making me smile and for being
+        my favourite reason to be happy.
+      </p>
+
+      <p>
+        I don't need a perfect person. I just want you.
+        The silly you, the annoying you, the caring you,
+        the hardworking you and every little version of you.
+      </p>
+
+      <p>
+        I hope this year brings you all the happiness,
+        success, peace and beautiful things you deserve.
+        May all your little wishes come true.
+        And I hope I get to annoy you through all of them.
+      </p>
+
+      <p>
+        No matter how many times you irritate me,
+        you are still my favourite notification,
+        my favourite conversation and my favourite human.
+      </p>
+
+      <div class="signature">
+        With all my love,<br>
+        Your MJ ❤️
+      </div>
+    </div>
+
+    <button class="btn" onclick="goTo(3)">There's more for you →</button>
+  </div>
+</section>
+
+
+<!-- PAGE 3: CAKE -->
+<section class="page" id="page3">
+  <div class="web one">🕸️</div>
+  <div class="container">
+    <div class="small-label">Make a wish, birthday boy!</div>
+
+    <h1>Your special little cake 🎂</h1>
+
+    <p style="margin-top:12px">
+      Close your eyes, make a beautiful wish
+      and get ready to blow your candle!
+    </p>
+
+    <div class="cake">
+      <span class="flame" id="flame">🕯️</span>
+      <div>🎂</div>
+    </div>
+
+    <div class="cake-message" id="cakeMessage">
+      Make a wish, my love! ✨
+    </div>
+
+    <button class="btn" id="blowButton" onclick="blowCandle()">
+      Blow the candle 💨
+    </button>
+
+    <br>
+    <button class="btn blue" id="cakeNext" style="display:none"
+      onclick="goTo(4)">
+      Your next surprise →
+    </button>
+  </div>
+</section>
+
+
+<!-- PAGE 4: SONG -->
+<section class="page" id="page4">
+  <div class="web two">🕷️</div>
+  <div class="container">
+    <div class="small-label">A little song for my favourite person</div>
+
+    <h1>Because some feelings sound better in songs. ♡</h1>
+
+    <p class="script" style="margin-top:12px">
+      This one's for you, my favourite melody.
+    </p>
+
+    <div class="lyrics">
+      <span>Modiya maado jaadugaara,</span>
+      <span>Saluge thoro saahukaara,</span>
+      <span>Hrudaya neene kadda chora,</span>
+      <span>Manasu kaadoo maayagaara,</span>
+      <span>Hithakara, sukhakara,</span>
+      <span>Ninna jothe priyakara,</span>
+      <span style="color:#762b43;font-weight:bold">
+        Neenire ella sukaavuuuu.. ❤️
+      </span>
+    </div>
+
+    <p class="script">
+      Some lyrics just remind me of you.
+    </p>
+
+    <button class="btn" onclick="goTo(5)">
+      One last question for you →
+    </button>
+  </div>
+</section>
+
+
+<!-- PAGE 5: QUESTION -->
+<section class="page" id="page5">
+  <div class="web one">🕸️</div>
+  <div class="container">
+    <div class="small-label">Wait a minute, Mr. Parker!</div>
+
+    <div class="question">
+      <h2>En en nodthidira ha? 👀</h2>
+
+      <p>
+        Gift nodudra? 🎁<br>
+        Jodsudra? 🤭<br>
+        Letter odudrenu? 💌
+      </p>
+
+      
+
+      <div class="buttons">
+        <button class="btn" onclick="goTo(6)">
+          YESSS ❤️
+        </button>
+
+        <button class="btn blue" onclick="noAnswer()">
+          NO 🙄
+        </button>
+      </div>
+
+      <p id="noMessage" class="script"
+        style="display:none;margin-top:20px">
+        Ogbitt odi odi modlu! dana
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- PAGE 6: FINAL WISH -->
+<section class="page" id="page6">
+  <div class="web one">🕷️</div>
+  <div class="container">
+    <div class="final-heart">❤️</div>
+
+    <div class="small-label">One last thing before you go...</div>
+
+    <h1>HAPPY BIRTHDAY TO MY CUTEST BOY!!</h1>
+
+    <p class="script" style="font-size:35px;margin:25px 0">
+      Loads and loads of love to youuuu!
+    </p>
+
+    <div class="card">
+      <h2>My Peter Parker </h2>
+
+      <p style="margin-top:20px">
+        You will always be my forever person,
+        my favourite story and my favourite part of life.
+        You will always be my forever person, the sweetest essence of my life, 
+        and the love  my heart will choose in every lifetime.
+        I Love you beyond words, beyond time, and beyond eternity.
+
+      </p>
+
+      <p style="margin-top:15px">
+        I hope you smile a little extra today.
+        You deserve the world and so much more.
+      </p>
+
+      <p class="script" style="margin-top:20px">
+        Forever your MJ. ♡
+      </p>
+    </div>
+
+    <p class="footer">MADE WITH LOVE · JUST FOR YOU</p>
+
+    <button class="btn" onclick="goTo(1)">
+      ↺ Read the message again
+    </button>
+  </div>
+</section>
+
+
+<script>
+let candleBlown = false;
+
+function goTo(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  const next = document.getElementById('page' + number);
+  next.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openEnvelope() {
+  const envelope = document.getElementById('envelope');
+
+  if (!envelope.classList.contains('open')) {
+    envelope.classList.add('open');
+
+    setTimeout(() => {
+      goTo(2);
+    }, 1000);
+  }
+}
+
+function blowCandle() {
+  if (candleBlown) return;
+
+  candleBlown = true;
+
+  document.getElementById('flame').classList.add('off');
+
+  document.getElementById('cakeMessage').innerText =
+    "Wish sent to the universe! ✨❤️";
+
+  document.getElementById('blowButton').innerText =
+    "Wish made! ❤️";
+
+  document.getElementById('cakeNext').style.display =
+    "inline-block";
+}
+
+function noAnswer() {
+  document.getElementById('noMessage').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
